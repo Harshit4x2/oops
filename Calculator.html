@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Rectangle Class</title>
+
+  <style>
+    body{
+      font-family: Arial;
+      background:#f2f2f2;
+      padding:40px;
+    }
+
+    .box{
+      background:white;
+      padding:20px;
+      width:300px;
+      border-radius:10px;
+      box-shadow:0 0 10px gray;
+    }
+
+    input, button{
+      width:100%;
+      padding:8px;
+      margin:6px 0;
+    }
+
+    button{
+      background:#ff9800;
+      color:white;
+      border:none;
+      cursor:pointer;
+    }
+
+    button:hover{
+      background:#e68900;
+    }
+
+    #output{
+      margin-top:15px;
+      font-weight:bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>Rectangle Calculator</h2>
+
+  <input type="number" id="width" placeholder="Enter Width">
+  <input type="number" id="height" placeholder="Enter Height">
+
+  <button onclick="calculate()">Calculate</button>
+
+  <div id="output"></div>
+</div>
+
+<script>
+  
+  class Rectangle {
+    constructor(width, height){
+      this.width = width;
+      this.height = height;
+    }
+
+    area(){
+      return this.width * this.height;
+    }
+
+    perimeter(){
+      return 2 * (this.width + this.height);
+    }
+  }
+
+  function calculate(){
+    let w = Number(document.getElementById("width").value);
+    let h = Number(document.getElementById("height").value);
+
+    let rect = new Rectangle(w, h);
+
+    document.getElementById("output").innerHTML =
+      "Area: " + rect.area() +
+      "<br>Perimeter: " + rect.perimeter();
+  }
+</script>
+
+</body>
+</html>

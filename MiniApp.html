@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Vehicle & Car Class</title>
+
+  <style>
+    body{
+      font-family: Arial;
+      background:#f2f2f2;
+      padding:40px;
+    }
+
+    .box{
+      background:white;
+      padding:20px;
+      width:320px;
+      border-radius:10px;
+      box-shadow:0 0 10px gray;
+    }
+
+    input, button{
+      width:100%;
+      padding:8px;
+      margin:6px 0;
+    }
+
+    button{
+      background:#28a745;
+      color:white;
+      border:none;
+      cursor:pointer;
+    }
+
+    button:hover{
+      background:#1e7e34;
+    }
+
+    #output{
+      margin-top:15px;
+      font-weight:bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>Vehicle & Car Details</h2>
+
+  <input type="text" id="make" placeholder="Make (Company)">
+  <input type="text" id="model" placeholder="Model">
+  <input type="number" id="year" placeholder="Year">
+  <input type="number" id="doors" placeholder="Number of Doors">
+
+  <button onclick="createCar()">Create Car</button>
+
+  <div id="output"></div>
+</div>
+
+<script>
+  // Parent Class
+  class Vehicle {
+    constructor(make, model, year){
+      this.make = make;
+      this.model = model;
+      this.year = year;
+    }
+
+    displayDetails(){
+      return "Make: " + this.make +
+             "<br>Model: " + this.model +
+             "<br>Year: " + this.year;
+    }
+  }
+
+  // Child Class
+  class Car extends Vehicle {
+    constructor(make, model, year, doors){
+      super(make, model, year);   // parent constructor call
+      this.doors = doors;
+    }
+
+    // Override Method
+    displayDetails(){
+      return super.displayDetails() +
+             "<br>Doors: " + this.doors;
+    }
+  }
+
+  function createCar(){
+    let make = document.getElementById("make").value;
+    let model = document.getElementById("model").value;
+    let year = document.getElementById("year").value;
+    let doors = document.getElementById("doors").value;
+
+    let myCar = new Car(make, model, year, doors);
+
+    document.getElementById("output").innerHTML =
+      myCar.displayDetails();
+  }
+</script>
+
+</body>
+</html>

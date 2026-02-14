@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Bank Account App</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #f2f2f2;
+      padding: 40px;
+    }
+
+    .box {
+      background: white;
+      padding: 20px;
+      width: 300px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px gray;
+    }
+
+    input,
+    button {
+      width: 100%;
+      padding: 8px;
+      margin: 6px 0;
+    }
+
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    #output {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <h2>Bank Account</h2>
+
+    <input type="number" id="accNo" placeholder="Account Number">
+    <input type="number" id="balance" placeholder="Starting Balance">
+    <button onclick="createAccount()">Create Account</button>
+
+    <hr>
+
+    <input type="number" id="amount" placeholder="Enter Amount">
+    <button onclick="depositMoney()">Deposit</button>
+    <button onclick="withdrawMoney()">Withdraw</button>
+
+    <div id="output"></div>
+  </div>
+
+  <script>
+    class BankAccount {
+      constructor(accountNumber, balance) {
+        this.accountNumber = accountNumber;
+        this.balance = balance;
+      }
+
+      deposit(amount) {
+        this.balance += amount;
+        return "Deposited ₹" + amount +
+          "<br>Current Balance: ₹" + this.balance;
+      }
+
+      withdraw(amount) {
+        if (amount > this.balance) {
+          return "Insufficient Balance!";
+        }
+        this.balance -= amount;
+        return "Withdrawn ₹" + amount +
+          "<br>Remaining Balance: ₹" + this.balance;
+      }
+    }
+
+    let account;
+
+    function createAccount() {
+      let accNo = document.getElementById("accNo").value;
+      let bal = Number(document.getElementById("balance").value);
+
+      account = new BankAccount(accNo, bal);
+
+      document.getElementById("output").innerHTML =
+        "Account Created Successfully!";
+    }
+
+    function depositMoney() {
+      let amt = Number(document.getElementById("amount").value);
+      document.getElementById("output").innerHTML =
+        account.deposit(amt);
+    }
+
+    function withdrawMoney() {
+      let amt = Number(document.getElementById("amount").value);
+      document.getElementById("output").innerHTML =
+        account.withdraw(amt);
+    }
+  </script>
+
+</body>
+
+</html>
